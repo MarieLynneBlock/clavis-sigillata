@@ -1,0 +1,10 @@
+[project]
+name = "clavis-sigillata"
+version = "0.1.0"
+description = "Sealed handovers between agents, across projects and repos."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv]
+package = false
