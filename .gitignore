@@ -1,0 +1,20 @@
+# Letters: they hold every file that was handed over
+letters/
+opened/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+
+# Local settings
+.claude/settings.local.json
+.claude/*.local.*
+CLAUDE.local.md
+.vscode/
+.idea/
+.DS_Store
