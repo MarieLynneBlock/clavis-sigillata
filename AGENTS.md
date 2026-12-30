@@ -12,6 +12,8 @@ the letter, sealing, opening, the command line.
 - Check a whole letter before writing anything. A refused letter leaves no files.
 - A change to how paths or seals are checked needs a test that tries to get past it.
 - A change to the fields of a letter needs a new `format` name.
+- Exit codes: 0 when done, 2 when refused or not possible. The JSON result says the same,
+  and a change to its fields needs a new `format` name.
 - The same folder and fields always give the same letter: no clock, no random values.
 - Do not call the seal a signature, or a letter secret. It is neither.
 - `example/guilty-run` is made by hand. Never present it as a real run or count it as
