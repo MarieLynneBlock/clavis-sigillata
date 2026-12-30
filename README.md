@@ -29,8 +29,38 @@ uv run clavis.py open letters/guilty-run.letter.json \
 ```
 
 Without `--out`, the letter goes to `letters/`, named after the folder and the start
-of its seal. `--into` must be a new folder. Both commands exit with 0 when they
-worked and with 1 for a problem.
+of its seal. `--into` must be a new folder.
+
+| Exit code | Meaning |
+|---|---|
+| 0 | The letter was sealed or opened |
+| 2 | It was refused, or it could not be done |
+
+There is no exit code 1. In the other tools of the loop that means "done, and something
+was found", and Clavis looks for nothing.
+
+Add `--json` to either command for a result that another tool can read. Every field is
+always there, and null where it does not apply:
+
+```json
+{
+  "format": "clavis-result-1",
+  "command": "open",
+  "result": "opened",
+  "letter": "letters/guilty-run.letter.json",
+  "seal": "6a1f...",
+  "from": "probatio-diabolica",
+  "to": "liber-paenitentialis",
+  "about": "The agent edited source code",
+  "files": 16,
+  "read_first": "opened/guilty-run/verdict.json",
+  "into": "opened/guilty-run",
+  "problem": null
+}
+```
+
+`result` is `sealed`, `opened` or `problem`. After `seal`, `read_first` is the path inside
+the letter; after `open`, it is the file to read. The seal above is shortened.
 
 The tests:
 

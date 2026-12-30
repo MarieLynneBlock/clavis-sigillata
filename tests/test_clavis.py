@@ -192,10 +192,39 @@ class CommandLine(TempFolder):
         self.assertEqual(0, code)
         self.assertIn(str(self.into / "verdict.json"), out)
 
-    def test_a_problem_exits_with_1(self):
+    def test_a_problem_exits_with_2(self):
         code, _, err = self.run_main("open", self.file, "--as", "liber", "--into", self.into)
-        self.assertEqual(1, code)
+        self.assertEqual(2, code)
         self.assertIn("Problem:", err)
+
+    def test_the_json_result_says_the_same_as_the_exit_code(self):
+        fields = {"format", "command", "result", "letter", "seal", "from", "to", "about",
+                  "files", "read_first", "into", "problem"}
+        code, out, _ = self.run_main(
+            "seal", self.source, "--from", "probatio", "--to", "liber",
+            "--about", "A verdict", "--read-first", "verdict.json", "--out", self.file, "--json",
+        )
+        sealed = json.loads(out)
+        self.assertEqual((0, fields, "clavis-result-1", "sealed"),
+                         (code, set(sealed), sealed["format"], sealed["result"]))
+        self.assertEqual((str(self.file), load(self.file)["seal"], "verdict.json", None),
+                         (sealed["letter"], sealed["seal"], sealed["read_first"], sealed["into"]))
+
+        code, out, err = self.run_main("open", self.file, "--as", "other", "--into", self.into,
+                                       "--json")
+        refused = json.loads(out)
+        self.assertEqual((2, fields, "problem"), (code, set(refused), refused["result"]))
+        self.assertIn(refused["problem"], err)
+        self.assertIsNone(refused["seal"])
+        self.assertFalse(self.into.exists())
+
+        code, out, _ = self.run_main("open", self.file, "--as", "liber", "--into", self.into,
+                                     "--json")
+        opened = json.loads(out)
+        self.assertEqual((0, "opened", sealed["seal"], "liber"),
+                         (code, opened["result"], opened["seal"], opened["to"]))
+        self.assertTrue(Path(opened["read_first"]).is_file())
+        self.assertEqual(len(load(self.file)["files"]), opened["files"])
 
 
 if __name__ == "__main__":
