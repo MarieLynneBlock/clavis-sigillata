@@ -13,7 +13,13 @@ import os
 import sys
 from pathlib import Path, PurePosixPath
 
-LETTERS = Path(__file__).resolve().parent / "letters"
+
+def home():
+    """Where the letters are kept: outside this repository, so that a new clone loses nothing."""
+    return Path(os.environ.get("CLAVIS_HOME", Path.home() / ".bibliotheca" / "clavis")).expanduser()
+
+
+LETTERS = home() / "letters"
 FORMAT = "clavis-letter-1"
 RESULT_FORMAT = "clavis-result-1"  # what --json prints: see the README
 IGNORED_FILES = {".DS_Store"}  # macOS adds these when someone looks at a folder
@@ -200,7 +206,7 @@ def main(arguments=None):
     command.add_argument("--to", required=True, help="the one recipient who may open it")
     command.add_argument("--about", required=True, help="one line on what it is")
     command.add_argument("--read-first", required=True, help="the file to start with")
-    command.add_argument("--out", type=Path, help="the letter to write (default: in letters/)")
+    command.add_argument("--out", type=Path, help="the letter to write (default: in the home folder)")
     command = commands.add_parser("open", help="check a letter and unpack it")
     command.add_argument("letter", type=Path, help="the letter")
     command.add_argument("--as", dest="recipient", required=True, help="who opens it")

@@ -28,8 +28,10 @@ uv run clavis.py open letters/guilty-run.letter.json \
   --as liber-paenitentialis --into opened/guilty-run
 ```
 
-Without `--out`, the letter goes to `letters/`, named after the folder and the start
-of its seal. `--into` must be a new folder.
+Without `--out`, the letter goes to [the folder for letters](#where-it-keeps-things),
+named after the folder and the start of its seal. `--into` must be a new folder. The
+two commands above write in this repository only to show the example: git ignores
+`letters/` and `opened/` here.
 
 | Exit code | Meaning |
 |---|---|
@@ -67,6 +69,22 @@ The tests:
 ```sh
 uv run -m unittest discover tests
 ```
+
+## Where it keeps things
+
+Outside this repository, in `~/.bibliotheca/clavis`, so that a new clone or a cleaned
+checkout loses nothing:
+
+| Folder | What |
+|---|---|
+| `letters/` | Every letter that was sealed without `--out` |
+
+Set `CLAVIS_HOME` to use another folder. Nothing there is in git. To have it on another
+computer too, keep `~/.bibliotheca` in a private repository or in a folder that is synced:
+it holds what agents read and wrote, so it does not belong in a public place.
+
+Clavis has no folder of its own for opened letters: `--into` says where, and that is
+for the recipient to choose.
 
 ## The letter
 
