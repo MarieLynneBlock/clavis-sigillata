@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -225,6 +226,19 @@ class CommandLine(TempFolder):
                          (code, opened["result"], opened["seal"], opened["to"]))
         self.assertTrue(Path(opened["read_first"]).is_file())
         self.assertEqual(len(load(self.file)["files"]), opened["files"])
+
+
+class HomeFolder(unittest.TestCase):
+    def test_what_is_produced_is_kept_outside_the_repository(self):
+        book = Path(clavis.__file__).resolve().parent
+        with mock.patch.dict(os.environ):
+            os.environ.pop("CLAVIS_HOME", None)
+            usual = clavis.home()
+            os.environ["CLAVIS_HOME"] = "~/elsewhere"
+            other = clavis.home()
+        self.assertEqual(Path.home() / ".bibliotheca" / "clavis", usual)
+        self.assertEqual(Path.home() / "elsewhere", other)
+        self.assertFalse(usual.resolve().is_relative_to(book), "a new clone would lose it")
 
 
 if __name__ == "__main__":
