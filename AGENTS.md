@@ -1,11 +1,11 @@
 # Clavis Sigillata
 
 Read [README.md](README.md) first, then [clavis.py](clavis.py). The code is one file:
-the letter, sealing, opening, the command line.
+the letter, sealing, opening, the receipt, the command line.
 
 ## Always
 
-- Do not open or quote `~/.bibliotheca/clavis`, `letters/` or `opened/` unless asked, and
+- Do not open or quote `~/.bibliotheca/clavis`, `letters/`, `receipts/` or `opened/` unless asked, and
   never commit a letter or what came out of one.
 - Letters go to the home folder, outside this repository. Never make a folder inside the
   repository the default again: a new clone would lose it.
@@ -14,7 +14,10 @@ the letter, sealing, opening, the command line.
 - Keep Clavis general. It knows nothing about verdicts, trials or any other book.
 - Check a whole letter before writing anything. A refused letter leaves no files.
 - A change to how paths or seals are checked needs a test that tries to get past it.
-- A change to the fields of a letter needs a new `format` name.
+- A letter opens once. When in doubt, such as with a damaged receipt, it was opened. A
+  refused letter leaves no receipt.
+- A test never uses the real folders for letters and receipts: give `--out` and `--receipts`.
+- A change to the fields of a letter or a receipt needs a new `format` name.
 - Exit codes: 0 when done, 2 when refused or not possible. The JSON result says the same,
   and a change to its fields needs a new `format` name.
 - The same folder and fields always give the same letter: no clock, no random values.
